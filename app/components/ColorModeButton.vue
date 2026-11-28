@@ -15,6 +15,7 @@ function getNextMode(): string {
 <template>
   <UTooltip :text="getNextMode()">
     <UColorModeButton
+      variant="ghost"
       class="transition ease-in-out delay-50 duration-150 hover:drop-shadow-lg hover:drop-shadow-sky-500"
     />
   </UTooltip>

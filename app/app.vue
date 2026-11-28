@@ -5,11 +5,13 @@
     </template>
   </NuxtRouteAnnouncer>
 
-  <UApp :toaster="{ expand: false }">
-    <NavigationBar class="select-none" />
+  <NuxtLoadingIndicator />
 
-    <UMain>
+  <UApp :toaster="{ expand: false }">
+    <NuxtLoadingIndicator />
+
+    <NuxtLayout>
       <NuxtPage />
-    </UMain>
+    </NuxtLayout>
   </UApp>
 </template>

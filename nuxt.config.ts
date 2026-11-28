@@ -1,3 +1,5 @@
+import { resolve } from "path";
+
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
@@ -8,12 +10,18 @@ export default defineNuxtConfig({
       enabled: true,
     },
   },
-  modules: ["@nuxt/ui", "@nuxt/icon", "@nuxt/fonts", "nuxt-viewport", "@pinia/nuxt"],
+  modules: ["@nuxt/ui", "@nuxt/icon", "@nuxt/fonts", "nuxt-viewport", "@pinia/nuxt", "@comark/vue"],
   icon: {
-    collections: ["lucide", "simple-icons", "vscode-icons", "material-icon-theme"],
+    collections: ["lucide", "simple-icons", "catppuccin"],
     clientBundle: {
       scan: true,
     },
+    customCollections: [
+      {
+        prefix: "website",
+        dir: resolve("./app/assets/icons"),
+      },
+    ],
   },
   css: ["~/assets/css/main.css"],
   fonts: {
@@ -30,6 +38,14 @@ export default defineNuxtConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      entries: [
+        "@shikijs/themes/horizon",
+        "@shikijs/thems/horizon-bright",
+        "comark",
+        "comark/plugins/shiki",
+      ],
+    },
   },
   app: {
     head: {

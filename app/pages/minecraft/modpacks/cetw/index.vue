@@ -12,7 +12,6 @@ const links: Ref<ButtonProps[]> = ref([
     label: "Install",
     to: "https://modrinth.com/modpack/create-explore-the-world/versions",
     icon: "lucide:download",
-    variant: "subtle",
   },
 ]);
 </script>

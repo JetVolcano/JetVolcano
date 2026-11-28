@@ -5,37 +5,45 @@
   "scripts": {
     "dev": "nuxt dev",
     "format": "oxfmt",
-    "reinstall": "pnpm i",
+    "reinstall": "pnpm self-update; pnpm i",
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt build; nuxt preview",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@comark/vue": "catalog:content",
     "@nuxt/fonts": "catalog:ui",
     "@nuxt/icon": "catalog:ui",
     "@nuxt/ui": "catalog:ui",
-    "@pinia/nuxt": "catalog:vue",
+    "@pinia/nuxt": "catalog:nuxt",
+    "@shikijs/langs": "catalog:content",
+    "@shikijs/themes": "catalog:content",
     "@tailwindcss/vite": "catalog:ui",
-    "nuxt": "catalog:vue",
-    "nuxt-viewport": "catalog:vue",
+    "comark": "catalog:content",
+    "nitro": "catalog:server",
+    "nuxt": "catalog:nuxt",
+    "nuxt-viewport": "catalog:nuxt",
     "pinia": "catalog:vue",
+    "shiki": "catalog:content",
     "tailwindcss": "catalog:ui",
     "typescript": "catalog:dev",
     "vue": "catalog:vue",
     "vue-router": "catalog:vue"
   },
   "devDependencies": {
+    "@iconify-json/catppuccin": "catalog:dev",
     "@iconify-json/lucide": "catalog:dev",
-    "@iconify-json/material-icon-theme": "catalog:dev",
     "@iconify-json/simple-icons": "catalog:dev",
-    "@iconify-json/vscode-icons": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "@vitejs/devtools-oxc": "catalog:devtools",
+    "@vitejs/devtools-vite": "catalog:devtools",
     "oxfmt": "catalog:dev"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.0.0-rc.8"
+      "version": "^12.23.0"
     }
   }
 }

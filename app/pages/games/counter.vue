@@ -6,7 +6,30 @@ useHead({ title: "Counting Game" });
 const gameStorage = counterStore();
 const toast = useToast();
 
-/* const TOKENS: Record<string, string | RegExp> = {
+interface Error {
+  title: string;
+  description: string;
+}
+
+let _ERRS: Array<Error> = [];
+
+function applyErrors(ERRS: Array<Error>) {
+  for (const ERR of ERRS) {
+    toast.add({
+      title: ERR.title,
+      description: ERR.description,
+      color: "error",
+      icon: "lucide:x",
+      duration: 2500,
+      ui: {
+        root: "dark:bg-slate-900 dark:border-2 dark:border-slate-800",
+      },
+    });
+  }
+  ERRS.length = 0;
+}
+
+const TOKENS: Record<string, string | RegExp> = {
   COUNT: /c/i,
   ADD: "+",
   SUB: "-",
@@ -16,7 +39,7 @@ const toast = useToast();
   MOD: "%",
   OPENPAR: "(",
   CLOSEPAR: ")",
-  NUMBER: /(?:\+*\-*!*)*\d+(?:\.\d+)?/,
+  NUMBER: /(?:\+*-*!*)*\d+(?:\.\d+)?/,
 };
 
 const OPS: Array<[string, number, string, string]> = [
@@ -27,10 +50,6 @@ const OPS: Array<[string, number, string, string]> = [
   ["%", 1, "L", "%"],
   ["^", 2, "R", "**"],
 ];
-
-function parseNumber(n: string): number {
-  return eval(n.replaceAll(/\++/g, "+").replaceAll(/(--)+/g, "+"));
-}
 
 function formatUnexpectedLiterals(literals: Array<string>): string {
   const ERRS = ["Unexpected literal(s): "];
@@ -43,10 +62,26 @@ function formatUnexpectedLiterals(literals: Array<string>): string {
   } else {
     ERRS.push(`${STYLE}${literals[0]}${STYLE}`);
   }
-  return ERRS.join("");
+  return ERRS.join("") + ".";
 }
 
-function toPostifx(expr: string): Array<string> | number {
+const Expects = new (class {
+  NUMBER = class NumberType {
+    constructor(char: string, expectsOnly: boolean = true) {
+      const VALID_CHARS: RegExp = /[\d(!-+]/;
+      if (!VALID_CHARS.test(char) && expectsOnly) {
+        _ERRS.push({
+          title: "Invalid number",
+          description: `${char} is not a valid prefix or number.`,
+        });
+      }
+    }
+  };
+  //NUMBER = /[\d(!]/;
+  OPERATOR = /[+\-*/%]/;
+})();
+
+function cleanExpr(expr: string): Array<string> | number {
   if (expr == "") {
     return gameStorage.count;
   }
@@ -60,77 +95,71 @@ function toPostifx(expr: string): Array<string> | number {
     if (SPLIT.length) {
       ERRS.push(formatUnexpectedLiterals(SPLIT));
     }
-    return expr.replaceAll(/[^\dcC().+\-/*%^!]/g, "");
+    return expr
+      .replaceAll(/[^\dcC().+\-/*%^!]/g, "")
+      .replaceAll(/(\+-)+/g, "-")
+      .replaceAll(/(-\+)+/g, "-")
+      .replaceAll(/(--)+/g, "+")
+      .replaceAll(/\++/g, "+")
+      .replaceAll(/(!!!)+/g, "!")
+      .replaceAll(/(!!)+/g, "!!");
   })();
+  let expect = Expects.NUMBER;
+  for (let char of CLEANED) {
+  }
 
   if (ERRS.length) {
     for (const err of ERRS) {
-      toast.add({
-        title: "Parsing error(s) occurred",
-        description: err,
-        color: "error",
-        icon: "lucide:x",
-        duration: 2500,
-        ui: {
-          root: "dark:bg-slate-900 dark:border-2 dark:border-slate-800",
-        },
-      });
+      _ERRS.push({ title: "Parsing errors(s) occurred", description: err });
     }
     return gameStorage.count;
   }
   return gameStorage.count;
 }
 
-function evalPostfix(postfix: Array<string> | number): number {
-  if (typeof postfix === "number") {
-    return postfix;
+function evalExpr(expr: Array<string> | number): number {
+  if (_ERRS.length) {
+    applyErrors(_ERRS);
+    return gameStorage.count;
+  }
+  if (typeof expr === "number") {
+    return expr;
   }
   return 0;
-} */
+}
 </script>
 
 <template>
   <UContainer class="flex flex-col h-[70dvh] content-center space-y-3 justify-center-safe">
-    <div class="flex flex-row space-x-5">
-      <UButton
-        variant="subtle"
-        @click="gameStorage.double"
-        class="transition delay-[5ms] hover:scale-[0.98] active:scale-[0.97] grow"
-        label="Double"
-      />
-      <UButton
-        variant="subtle"
-        @click="gameStorage.decrement"
-        class="transition delay-[5ms] hover:scale-[0.98] active:scale-[0.97] grow"
-        label="Decrement"
-      />
-      <UButton
-        variant="subtle"
-        @click="gameStorage.reset"
-        class="transition delay-[5ms] hover:scale-[0.98] active:scale-[0.97] grow"
-        label="Reset"
-      />
-      <!-- <UTooltip
-        text="Set a custom mathematical expression that gets resolved to the counter, use the letter 'c' or 'C' to refer to the current count"
-      >
-        <UButton
-          variant="subtle"
-          @click="gameStorage.customSetter(evalPostfix, toPostifx(gameStorage.ce))"
-          class="transition delay-[5ms] hover:scale-[0.98] active:scale-[0.97] grow-3"
+    <UTheme
+      :ui="{
+        button: { base: 'transition delay-[5ms] hover:scale-[0.98] active:scale-[0.97] grow' },
+      }"
+    >
+      <div class="flex flex-row space-x-5">
+        <UButton @click="gameStorage.double" label="Double" />
+        <UButton @click="gameStorage.decrement" label="Decrement" />
+        <UButton @click="gameStorage.reset" label="Reset" />
+        <UTooltip
+          text="Set a custom mathematical expression that gets resolved to the counter, use the letter 'c' or 'C' to refer to the current count"
         >
-          <UInput
-            icon="lucide:pi"
-            class="transform"
-            pointer-events-auto
-            v-model="gameStorage.ce"
-            @click.stop
-            placeholder="Custom expression"
-          />
-        </UButton>
-      </UTooltip> -->
-    </div>
+          <UButton
+            @click="gameStorage.customSetter(evalExpr, cleanExpr(gameStorage.ce))"
+            class="grow-3"
+          >
+            <UInput
+              icon="lucide:pi"
+              class="transform"
+              pointer-events-auto
+              v-model="gameStorage.ce"
+              @click.stop
+              placeholder="Custom expression"
+            />
+          </UButton>
+        </UTooltip>
+      </div>
+    </UTheme>
     <UButton
-      variant="subtle"
       @click="gameStorage.increment"
       class="shadow-2xl shadow-current transition delay-[5ms] hover:scale-[0.99] active:scale-[0.98] content-stretch"
       >{{ gameStorage.count }}</UButton

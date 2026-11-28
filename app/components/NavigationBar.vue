@@ -14,14 +14,14 @@ const items = ref<NavigationMenuItem[]>([
       {
         label: "Counter",
         description: "A counting game",
-        icon: "lucide:plus",
+        icon: "lucide:calculator",
         to: "/games/counter",
       },
     ],
   },
   {
     label: "Python",
-    icon: "material-icon-theme:python",
+    icon: "catppuccin:python",
     children: [
       {
         label: "Easier Data",
@@ -39,12 +39,12 @@ const items = ref<NavigationMenuItem[]>([
   },
   {
     label: "Minecraft",
-    icon: "vscode-icons:file-type-minecraft",
+    icon: "website:vscode-icons-minecraft",
     children: [
       {
         label: "Create: Explore The World!",
         description: "Feature packed nomadic pack with an emphasis on the Create Mod!",
-        icon: "lucide:rocket",
+        icon: "lucide:plane",
         to: "/minecraft/modpacks/cetw",
       },
     ],
@@ -54,7 +54,7 @@ const items = ref<NavigationMenuItem[]>([
 const viewport = useViewport();
 
 function titleText(): string {
-  if (viewport.isGreaterOrEquals("mobileWide")) {
+  if (viewport.isGreaterOrEquals("desktopMedium")) {
     return "Volcano";
   }
   return "";
