@@ -50,10 +50,10 @@ export default defineNuxtConfig({
       rolldownOptions: {
         output: {
           codeSplitting: true,
-          minify: true
-        }
-      }
-    }
+          minify: true,
+        },
+      },
+    },
   },
   app: {
     head: {
@@ -64,9 +64,11 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    serverAssets: [{
-      baseName: "content",
-      dir: resolve("./content"),
-    }]
+    serverAssets: [
+      {
+        baseName: "content",
+        dir: resolve("./content"),
+      },
+    ],
   },
 });

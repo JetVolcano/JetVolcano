@@ -17,13 +17,13 @@ catalogs:
   vue:
     "vue": 3.5.46
     "vue-router": 5.5.3
-    "pinia":  4.1.0
+    "pinia": 4.1.0
   nuxt:
     "nuxt": 4.7.0
     "nuxt-viewport": 2.6.1
     "@pinia/nuxt": 1.0.3
   server:
-    "nitro":  3.0.261103-rc
+    "nitro": 3.0.261103-rc
   ui:
     "@nuxt/fonts": 1.2.1
     "@nuxt/icon": 2.6.3
