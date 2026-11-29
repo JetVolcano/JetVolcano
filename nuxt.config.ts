@@ -46,6 +46,14 @@ export default defineNuxtConfig({
         "comark/plugins/shiki",
       ],
     },
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: true,
+          minify: true
+        }
+      }
+    }
   },
   app: {
     head: {
@@ -54,5 +62,11 @@ export default defineNuxtConfig({
         lang: "en",
       },
     },
+  },
+  nitro: {
+    serverAssets: [{
+      baseName: "content",
+      dir: resolve("./content"),
+    }]
   },
 });
