@@ -36,6 +36,7 @@
     "@iconify-json/lucide": "catalog:dev",
     "@iconify-json/simple-icons": "catalog:dev",
     "@types/node": "catalog:dev",
+    "@nuxt/devtools": "catalog:devtools",
     "@vitejs/devtools-oxc": "catalog:devtools",
     "@vitejs/devtools-vite": "catalog:devtools",
     "oxfmt": "catalog:dev"

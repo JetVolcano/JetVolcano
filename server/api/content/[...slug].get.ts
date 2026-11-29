@@ -5,7 +5,7 @@ import shiki from "comark/plugins/shiki";
 
 export default defineEventHandler(async (event) => {
   const slug: string = getRouterParam(event, "slug") ?? "";
-  const storage = useStorage("assets:content");
+  const storage = useKV("assets:content");
 
   let direct_file = await storage.get<string>(`${slug}.md`);
   let folder_file = await storage.get<string>(`${slug}/index.md`);
