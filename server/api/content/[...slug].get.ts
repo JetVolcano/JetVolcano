@@ -9,7 +9,14 @@ export default defineEventHandler(async (event) => {
 
   let direct_file = await storage.get<string>(`${slug}.md`);
   let folder_file = await storage.get<string>(`${slug}/index.md`);
-  let file: string = direct_file || folder_file || "";
+  let file: string | null = direct_file || folder_file;
+  if (file === null) {
+    throw createError({
+      status: 404,
+      statusText: `Page: /${slug} was not found`,
+    });
+  }
+
   return (await parseMarkdown(file, {
     plugins: [
       shiki({
