@@ -26,7 +26,7 @@ catalogs:
   server:
     "nitro": 3.0.261103-rc
   ui:
-    "@nuxt/fonts": 1.2.1
+    "@nuxt/fonts": 1.2.2
     "@nuxt/icon": 2.6.3
     "@nuxt/ui": 4.13.1
     "@tailwindcss/vite": 4.3.5
